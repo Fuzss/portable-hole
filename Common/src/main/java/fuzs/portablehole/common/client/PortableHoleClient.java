@@ -30,6 +30,7 @@ public class PortableHoleClient implements ClientModConstructor {
 
     @Override
     public void onRegisterRenderPipelines(RenderPipelinesContext context) {
-        context.registerRenderPipeline(SparkleParticle.SPARKLE_PARTICLE_RENDER_PIPELINE);
+        context.registerPipeline(SparkleParticle.SPARKLE_PARTICLE_RENDER_PIPELINE);
+        context.registerOitPipelineSet(SparkleParticle.SPARKLE_PARTICLE_OIT_PIPELINES);
     }
 }

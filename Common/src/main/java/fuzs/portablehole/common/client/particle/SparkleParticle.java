@@ -20,6 +20,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,9 +37,17 @@ public class SparkleParticle extends SingleQuadParticle {
             .withLocation(PortableHole.id("pipeline/sparkle_particle"))
             .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
             .build();
+    /**
+     * The lightning blend function is additive, hence the additive accumulation pass.
+     *
+     * @see RenderPipelines#OIT_LIGHTNING
+     */
+    public static final OitPipelineSet SPARKLE_PARTICLE_OIT_PIPELINES = OitPipelineSet.builder("sparkle_particle",
+            RenderPipeline.builder(RenderPipelines.OIT_PARTICLE_SNIPPET).withShaderDefine("OIT_ADDITIVE")).build();
     public static final SingleQuadParticle.Layer SPARKLE_PARTICLE_LAYER = new SingleQuadParticle.Layer(true,
             TextureAtlas.LOCATION_PARTICLES,
-            SPARKLE_PARTICLE_RENDER_PIPELINE);
+            SPARKLE_PARTICLE_RENDER_PIPELINE,
+            SPARKLE_PARTICLE_OIT_PIPELINES);
 
     private final boolean corrupt;
     private final boolean fake;
