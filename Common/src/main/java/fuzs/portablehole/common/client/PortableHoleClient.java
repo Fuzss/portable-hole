@@ -2,6 +2,7 @@ package fuzs.portablehole.common.client;
 
 import fuzs.portablehole.common.client.particle.SparkleParticle;
 import fuzs.portablehole.common.client.renderer.blockentity.TemporaryHoleRenderer;
+import fuzs.portablehole.common.client.renderer.rendertype.ModRenderTypes;
 import fuzs.portablehole.common.init.ModRegistry;
 import fuzs.portablehole.common.world.item.PortableHoleItem;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
@@ -30,7 +31,7 @@ public class PortableHoleClient implements ClientModConstructor {
 
     @Override
     public void onRegisterRenderPipelines(RenderPipelinesContext context) {
-        context.registerPipeline(SparkleParticle.SPARKLE_PARTICLE_RENDER_PIPELINE);
-        context.registerOitPipelineSet(SparkleParticle.SPARKLE_PARTICLE_OIT_PIPELINES);
+        context.registerPipeline(ModRenderTypes.SPARKLE_PARTICLE);
+        context.registerOitPipelineSet(ModRenderTypes.OIT_SPARKLE_PARTICLE);
     }
 }
