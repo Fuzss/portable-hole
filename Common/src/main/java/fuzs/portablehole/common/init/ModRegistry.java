@@ -5,13 +5,11 @@ import fuzs.portablehole.common.core.particles.SparkleParticleOptions;
 import fuzs.portablehole.common.world.item.PortableHoleItem;
 import fuzs.portablehole.common.world.level.block.TemporaryHoleBlock;
 import fuzs.portablehole.common.world.level.block.entity.TemporaryHoleBlockEntity;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
@@ -45,12 +43,9 @@ public class ModRegistry {
                 return SparkleParticleOptions.STREAM_CODEC;
             });
 
-    public static final ResourceKey<LootTable> STRONGHOLD_CORRIDOR_INJECT_LOOT_TABLE = REGISTRIES.makeResourceKey(
+    public static final ResourceKey<LootTable> STRONGHOLD_CORRIDOR_INJECT_LOOT_TABLE = REGISTRIES.key(
             Registries.LOOT_TABLE,
             "chests/inject/stronghold_corridor");
-
-    static final TagFactory TAGS = TagFactory.make(PortableHole.MOD_ID);
-    public static final TagKey<Block> PORTABLE_HOLE_IMMUNE_BLOCK_TAG = TAGS.registerBlockTag("portable_hole_immune");
 
     public static void bootstrap() {
         // NO-OP

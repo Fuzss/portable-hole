@@ -1,1 +1,2 @@
 classTweaker    v2  official
+accessible  method  net/minecraft/client/renderer/pipeline/RenderPipelines  finishDynamicPipeline   (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Ljava/lang/String;ZLnet/minecraft/client/renderer/oit/OitStage;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Ljava/util/function/Consumer;Ljava/lang/String;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;

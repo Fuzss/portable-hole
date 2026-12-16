@@ -9,7 +9,7 @@
 package fuzs.portablehole.common.client.particle;
 
 import fuzs.portablehole.common.PortableHole;
-import fuzs.portablehole.common.client.renderer.rendertype.ModRenderTypes;
+import fuzs.portablehole.common.client.renderer.pipeline.ModRenderPipelines;
 import fuzs.portablehole.common.config.ClientConfig;
 import fuzs.portablehole.common.core.particles.SparkleParticleOptions;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,8 +26,7 @@ import net.minecraft.world.phys.Vec3;
 public class SparkleParticle extends SingleQuadParticle {
     private static final SingleQuadParticle.Layer SPARKLE_PARTICLE_LAYER = new SingleQuadParticle.Layer(true,
             TextureAtlas.LOCATION_PARTICLES,
-            ModRenderTypes.SPARKLE_PARTICLE,
-            ModRenderTypes.OIT_SPARKLE_PARTICLE);
+            ModRenderPipelines::sparkleParticle);
 
     private final boolean fake;
     private final SpriteSet sprites;

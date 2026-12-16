@@ -3,11 +3,12 @@ package fuzs.portablehole.common.world.level.block.entity;
 import fuzs.portablehole.common.PortableHole;
 import fuzs.portablehole.common.config.ServerConfig;
 import fuzs.portablehole.common.init.ModRegistry;
+import fuzs.portablehole.common.init.ModTags;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.util.v1.ValueSerializationHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.Packet;
@@ -73,7 +74,7 @@ public class TemporaryHoleBlockEntity extends BlockEntity implements TickingBloc
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         if (this.sourceState != null) {
             tag.put(TAG_BLOCK_STATE_SOURCE, NbtUtils.writeBlockState(this.sourceState));
@@ -166,7 +167,7 @@ public class TemporaryHoleBlockEntity extends BlockEntity implements TickingBloc
                 return true;
             } else if (!blockState.isAir() && (!blockState.hasBlockEntity()
                     || PortableHole.CONFIG.get(ServerConfig.class).replaceBlockEntities)
-                    && !blockState.is(ModRegistry.PORTABLE_HOLE_IMMUNE_BLOCK_TAG)) {
+                    && !blockState.is(ModTags.Blocks.PORTABLE_HOLE_IMMUNE_BLOCK_TAG)) {
                 Block block = blockState.getBlock();
                 if (block instanceof DoublePlantBlock || block instanceof DoorBlock || block instanceof BedBlock) {
                     return false;
